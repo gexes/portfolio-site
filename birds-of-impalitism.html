@@ -77,7 +77,7 @@
   <section class="project-cs-hero">
     <div class="project-cs-hero__content">
       <p class="portfolio-kicker">
-        Technical Designer / Programmer
+        Technical Designer / System Designer
       </p>
       <h1 class="heading-primary">
         Birds of Impalitism
@@ -118,7 +118,7 @@
                   Role
                 </dt>
                 <dd>
-                  Technical Designer / Programmer
+                  Technical Designer / System Designer
                 </dd>
               </div>
               <div>
@@ -166,7 +166,7 @@
               What I Owned
             </h3>
             <p class="project-details__desc-para">
-              I designed the progression data model and implemented the save controller, connecting player position, pickup IDs, completed dialogue reveals, and area tear counts. I also designed the dialogue interaction flow and coordinated the technical implementation with the team. The current code uses BatteryPickupManager and TimePeriodChanger for progression; the gallery records earlier battery and goggle setups.
+              I designed the progression data model and implemented the save controller, connecting player position, pickup IDs, completed dialogue reveals, and area tear counts. I also designed the dialogue interaction flow and coordinated the technical implementation with the team. The current code uses BatteryPickupManager and TimePeriodChanger to track discoveries and area progress.
             </p>
             <h3 class="case-subtitle">Design problem</h3>
             <p class="project-details__desc-para">Players revisit areas to collect items, uncover dialogue, and unlock progression. Returning to a scene should preserve those discoveries rather than make the player repeat them. The save flow needed to reconstruct that experience, not just restore a position.</p>
@@ -217,7 +217,7 @@
                 Keeping progression through scene changes
               </h3>
               <p class="project-details__desc-para">
-                A collected pickup or completed dialogue reveal needs to stay completed when the player leaves an area. The controller and managers persist between scenes, while newly created scene objects read their completion IDs from BatteryPickupManager.
+                Each pickup contributes to two things the player can see: what they’ve already discovered and how close they are to the exit. Collecting a pickup records its ID and advances the counter for its area. Keeping those values separate lets a returning scene restore the counter and hide pickups the player already collected.
               </p>
               <div class="case-visual-grid">
 
